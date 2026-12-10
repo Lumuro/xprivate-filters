@@ -14,9 +14,10 @@ from datetime import datetime, timezone
 
 REPO = "Lumuro/xprivate-filters"
 SCHEMA = 1
-# A list that shrinks this much at once is far more likely broken upstream
-# than genuinely cleaned up.
+# A list that shrinks or grows this much at once is far more likely broken
+# upstream than genuinely changed.
 MIN_KEEP_RATIO = 0.5
+MAX_GROWTH_RATIO = 2.0
 
 LISTS = [
     {"id": "2", "type": "ads", "name": "AdGuard Base filter",
@@ -47,6 +48,20 @@ def rule_count(text: str) -> int:
     return sum(1 for line in text.splitlines() if line.strip() and not line.startswith("!"))
 
 
+def blanket_rule(line: str) -> bool:
+    """A rule matching every URL on every site, e.g. `||*^` or `@@*$document`:
+    one of these would block, or unblock, the whole web for every user."""
+    rule = line.strip()
+    if not rule or rule.startswith("!"):
+        return False
+    pattern, _, options = rule.partition("$")
+    if "#" in pattern:  # cosmetic rule
+        return False
+    if pattern.startswith("@@"):
+        pattern = pattern[2:]
+    return pattern.strip("|*^.") == "" and "domain=" not in options
+
+
 def validate(item: dict, text: str, previous: dict | None) -> int:
     head = text[:4000]
     if "! Title" not in head:
@@ -56,6 +71,11 @@ def validate(item: dict, text: str, previous: dict | None) -> int:
         raise ValueError(f"{item['id']}: no rules")
     if previous and count < previous["entries"] * MIN_KEEP_RATIO:
         raise ValueError(f"{item['id']}: {count} rules, was {previous['entries']}")
+    if previous and count > previous["entries"] * MAX_GROWTH_RATIO:
+        raise ValueError(f"{item['id']}: {count} rules, was {previous['entries']}")
+    blanket = [l.strip() for l in text.splitlines() if blanket_rule(l)]
+    if blanket:
+        raise ValueError(f"{item['id']}: blanket rules {blanket[:3]}")
     return count
 
 

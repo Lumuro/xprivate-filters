@@ -18,6 +18,9 @@ jobs:
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
+        with:
+          # A queued run must build on the previous run's commit, not its trigger's.
+          ref: main
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
@@ -35,4 +38,4 @@ jobs:
           git add lists manifest.json
           git commit -m "Lists v${version}"
           git tag "v${version}"
-          git push origin HEAD:main "v${version}"
+          git push --atomic origin HEAD:main "v${version}"
