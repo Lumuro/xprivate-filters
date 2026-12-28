@@ -8,13 +8,17 @@ Filter lists used by the XPrivate iOS app, mirrored weekly from their upstream s
 
 ## Rolling back a bad release
 
-The app ignores a manifest whose `version` is lower than the one it already applied, so putting an older manifest back as it was does nothing for anyone who has the bad release. Publish the older lists again under a new version:
+The app ignores a manifest whose `version` is lower than the one it already applied, so putting an older manifest back as it was does nothing for anyone who has the bad release. Publish the older lists again under a new version. This works in a fresh copy and stops at the first error:
 
 ```sh
+(
+set -e
 good=<version to go back to, without the "v">
 
+cd "$(mktemp -d)"
+gh repo clone Lumuro/xprivate-filters .
 gh workflow disable update.yml
-git switch main && git pull --ff-only --tags
+gh run list --workflow update.yml --limit 3
 git checkout "v${good}" -- lists manifest.json
 version=$(date -u +%Y%m%d%H%M)
 python3 - "$version" <<'EOF'
@@ -29,11 +33,13 @@ git add lists manifest.json
 git commit -m "Lists v${version}: back to v${good}"
 git tag "v${version}"
 git push --atomic origin HEAD:main "v${version}"
+)
 ```
 
-The list URLs keep pointing at `v$good`, which is right: they match its checksums. The app checks once a day, so allow a day or more for it to reach everyone.
-
-The weekly run is switched off first because it would mirror the bad list again. Once the upstream list is fixed, run `gh workflow enable update.yml`.
+- All four lists go back together. Their URLs keep pointing at the older tag, which is right: they match its checksums.
+- The weekly run is switched off first because it would mirror the bad list again. If the run list shows one queued or in progress, check `manifest.json` on `main` once it ends.
+- A phone gets the older lists when the app is opened, at most once a day, and only for the kinds of blocking that are on. The others follow after they are turned back on.
+- While the weekly run is off, no list is updated, the phishing one included. Once the upstream list is fixed, run `gh workflow enable update.yml`, then `gh workflow run update.yml`.
 
 ## Sources and licenses
 
