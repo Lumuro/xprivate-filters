@@ -1,9 +1,9 @@
-! Checksum: gvT/rIsiffJjQUaFapRKgQ
-! Diff-Path: ../patches/11_optimized/11_optimized-s-1797617592-3600.patch
+! Checksum: /ZdxBlzztZ/+IV6GJ5FBYQ
+! Diff-Path: ../patches/11_optimized/11_optimized-s-1798431167-3600.patch
 ! Title: AdGuard Mobile Ads filter (Optimized)
 ! Description: Filter for all known mobile ad networks. Useful for mobile devices.
-! Version: 2.0.74.25
-! TimeUpdated: 2026-12-18T18:10:36+00:00
+! Version: 2.0.74.41
+! TimeUpdated: 2026-12-28T04:10:35+00:00
 ! Expires: 5 days (update frequency)
 ||adx-open-service.youku.com^
 ||ad.youku.com^
@@ -91,6 +91,26 @@
 ||startup.mobile.yandex.net^
 ||startup.mobile.webvisor.com^
 ||startup-mobile.ap.yandex-net.ru^
+||acobt.tech^
+||adeeply.ru^
+||cizaa.tech^
+||companinons.site^
+||cpmmax.site^
+||d10sbd116h2zht.cloudfront.net^
+||deepads.ru^
+||hely.tech^
+||miskyc.tech^
+||okvmm.tech^
+||onegg.site^
+||pckqac.tech^
+||stamye.tech
+||successwe.site^
+||topnotchs.tech^
+||trk.appleads.ru^
+||zoly.tech^
+||zxphiz.tech^
+||service-ads-api.tver.jp^
+||ads-sams.roocdn.com^
 ||ontontors.com^
 ||pavirobe.run^
 ||nvskydaro.run^
@@ -984,6 +1004,9 @@
 ||deloton.com$popup,important
 !+ PLATFORM(ios)
 ||oclasrv.com$popup,important
+||ad-host-backup-asia.oss-ap-southeast-1.aliyuncs.com^
+||ad-host-backup-europe.oss-eu-central-1.aliyuncs.com^
+||ad-host-backup-america.oss-us-west-1.aliyuncs.com^
 ||n152adserv.com^
 ||smilered.com^
 filmymeet.cc###mobileAdblockModal
@@ -1751,6 +1774,18 @@ hotosena.com,kurukura.jp,nobico.php.co.jp,healthyplace.com,qlife.jp,wiki.yjsnpi.
 chip.de,gamesworld.de,fnn.jp##.Ad
 medipalette.lotte.co.jp,genxy-net.com,m.price.com.hk,otakuma.net,nikkan-gendai.com,m.hellporno.com,topics.smt.docomo.ne.jp,rank-king.jp,kun.uz,m.lenta.ru,m.aydin24haber.com,m.xcum.com,m.alphaporno.com,m.yourlust.com,m.3movs.com,m.sexu.com##body .banner
 sp.manga.nicovideo.jp##div[style^="--ads-width:"]
+avito.ru##div[data-key^="embeddedAdvBanner"]
+avito.ru##div[data-marker="item-middle-blocks"] > div[class]:has(> div[class] > div[data-marker="salesBanner"])
+avito.ru##div[data-type="ads"]
+avito.ru##div[style^="padding: "]:has(> div[class] > div[data-code="ads_mob_low"])
+rambler.ru##body > div[class*="_root"][class*="_mobile"]:has(> div[class$="_controls"] > button[class$="_infoButton"][aria-label="Информация о рекламе"])
+rambler.ru##body > div[class$="_root"] > div[class$="_preload"]
+rambler.ru##body > div[class$="_root"] > div:not([class*="_"]):has(> div[id^="capirs-"])
+voxalike.com#$#main.app-shell { grid-template-rows: 74px auto minmax(0,1fr) 0 !important; }
+krem.com##.old-universal-ad
+famitsu.com##div[class$="_movieBanner"]
+||wikiwiki.jp/to/w/common/assets/dist/ad-insertion-
+kenbiya.com##.bnr_sp
 greatandhra.com##.mob-slot
 pixiv.net##div[class^="style_ranking-page_"] > div > div > div:has(> div[style] iframe[data-uid^="_r_"])
 stroyobzor.ua##.bnr-section
@@ -1772,6 +1807,7 @@ gamewith.net##.home-most-popular_ad
 123telugu.com##.elementor-widget-html:has(> div[style^="width:"] > ins.adsbygoogle)
 milfnut-com.nproxy.org#%#//scriptlet('abort-current-inline-script', 'document.querySelectorAll', 'superPOP')
 milfnut-com.nproxy.org##.rtsc-sponsored-card
+nullpoantenna.com,matomeantena.com##li.list-group-item[data-visit-view]
 nullpoantenna.com,matomeantena.com##body > footer ~ div[class*="-"]:not([id]):has(> span[onclick])
 nullpoantenna.com,matomeantena.com##div[class*="-"]:not([id]):has(> a[href*="?"][target="_blank"][rel="nofollow noopener"][referrerpolicy="no-referrer"])
 muchohentai.com#$?##content > div.type-post > div[style="display: inline-block !important;"] { remove: true; }
@@ -1928,7 +1964,6 @@ ekitan.com##.ek-forward-display-c_bottom_2
 ekitan.com##.ek-forward-display-c_bottom_2 + div.padding10:has(> div.cirqua-slot)
 gayporntube.com##.btn-bar
 gayporntube.com##.after_header
-goldennews.blog.jp##.smp-normal-wrapper
 search.yahoo.co.jp##div[class^="TimelineYda_TimelineYda_"]
 magmix.jp##.content-box:has(> div[id^="div-gpt-ad-"])
 nogizaka46link.blog.jp###lite_link:has(> ul > li > a[href^="https://manga-map.com/amazon-"])
@@ -2088,6 +2123,7 @@ zoomit.ir##.w-full[class*="hidden"][class*="empty"]
 zoomit.ir##div[class^="AdvertisingStickyMobile"]
 dic.pixiv.net##div[class="h-\[100px\]"]
 dic.pixiv.net##div[class="h-\[50px\]"]
+dic.pixiv.net##div.h-\[50px\]:has(> div[style^="display: block;"] > iframe[data-uid])
 dic.pixiv.net##div.h-\[250px\]:has(> div[style^="display: block;"] > iframe[data-uid])
 pinterest.*###homefeed > div > div[data-test-id="max-width-container"] > div > div[role="list"] > div[role="listitem"]:has(> div[data-grid-item-idx] > div[data-pin-id] div[data-test-id="related-pins-name"])
 zoznam.sk##.adv
@@ -2817,7 +2853,6 @@ meiwasuisan.com##body > .toTheEdge:has(> div[id^="im-"]:only-child)
 meiwasuisan.com##body > .toTheEdge:has(> script[src^="//"]:only-child)
 thewikihow.com##.videoitem.text-center:has(> div[id^="yandex_rtb"])
 digital.asahi.com###main > div > div[class] > ul > li[class]:has(> div[id^="ad-yuryo-rellink"])
-blog.livedoor.jp##.article-body > div[style^="margin:10px 0 30px;padding:10px;background-color:#F7F9F9;"]
 tvfan.kyodo.co.jp##div[style^="height: 80px; position: fixed;"]
 m.tvspielfilm.de##.smartphone_banner_sticky
 pachinkovillage.com##.right-banner
@@ -2837,7 +2872,6 @@ lurenewsr.com##.sp_article_footeroverlay_wrapper
 buhitter.com##aside.row:has(> div[id^="div_fam8_async"])
 j-cast.com###sp_j-cast_overlay_mov
 news4vip.livedoor.biz##img[src^="//ir-jp.amazon-adsystem.com/"]
-news4vip.livedoor.biz##span[style="display: block; margin: 12px auto;"]
 fitnesslove.net#$#body { margin-top: 0 !important; }
 fitnesslove.net#$#body { overflow: auto !important; }
 fitnesslove.net#$#.iminterstitial { display: none !important; }
@@ -3104,7 +3138,6 @@ screenrant.com##div[id^="adsninja-"]:not([id*="-instreamInContent-"])
 afdigitale.it##.herald-da.herald-slide.herald-below-header
 pcgameshardware.de##.commercialMod
 ehime-np.co.jp##.ehime_sp_all_header_wrap
-ourage.jp##*[class^="ad-article"]
 sportskeeda.com##.ad-in-house-banner-container
 h2ch.com###ad_300x250_source
 gendai.media##div[style="width:320px;min-width:320px;min-height:50px"]
@@ -8187,6 +8220,7 @@ adguard.info,adguard.com,adguard.app##.hello_from_adguard_apps
 !+ PLATFORM(ios) NOT_OPTIMIZED
 adguard.info,adguard.com,adguard.app#$#.hello_from_adguard_advanced_protection_ios { display: none !important; }
 ||extmaps-api.yandex.net/promo/api/
+||storage.yandexcloud.net/ad-host-config/
 ||adimage.bwton.com^
 ||adwangmail.com^
 ||bid.buluken.com^

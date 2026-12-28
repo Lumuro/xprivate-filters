@@ -1,45 +1,45 @@
 {
   "schema": 1,
-  "version": 202612211021,
+  "version": 202612281107,
   "lists": [
     {
       "id": "2",
       "type": "ads",
       "name": "AdGuard Base filter",
-      "url": "https://cdn.jsdelivr.net/gh/Lumuro/xprivate-filters@v202612211021/lists/2.txt",
-      "sha256": "f72702f60c65af99b8fc65574717ed1901b7f3b401a533b679ad68e0da312626",
-      "size": 3206891,
-      "entries": 48117,
+      "url": "https://cdn.jsdelivr.net/gh/Lumuro/xprivate-filters@v202612281107/lists/2.txt",
+      "sha256": "ac0582fa233ea80c9e60141cd1e04432d5c2684f237f5f1d7acee1d0df42776f",
+      "size": 3230478,
+      "entries": 47959,
       "license": "GPL-3.0"
     },
     {
       "id": "11",
       "type": "ads",
       "name": "AdGuard Mobile Ads filter",
-      "url": "https://cdn.jsdelivr.net/gh/Lumuro/xprivate-filters@v202612211021/lists/11.txt",
-      "sha256": "860cab6a9a742d8a0a34966934b63cad8edb6d3aa623168a09a34f35227325fa",
-      "size": 497869,
-      "entries": 8163,
+      "url": "https://cdn.jsdelivr.net/gh/Lumuro/xprivate-filters@v202612281107/lists/11.txt",
+      "sha256": "5aaf94ec763fcc8f6f2e554e7d68f446a4c0128a583f4f6ca66d864a52772b54",
+      "size": 499185,
+      "entries": 8197,
       "license": "GPL-3.0"
     },
     {
       "id": "255",
       "type": "security",
       "name": "Phishing URL Blocklist",
-      "url": "https://cdn.jsdelivr.net/gh/Lumuro/xprivate-filters@v202612211021/lists/255.txt",
-      "sha256": "c98fa6518dc3d7965a20338f50eb558871cee2e1e69f9c00b19f8e0b04061cb9",
-      "size": 2644468,
-      "entries": 39505,
+      "url": "https://cdn.jsdelivr.net/gh/Lumuro/xprivate-filters@v202612281107/lists/255.txt",
+      "sha256": "a523301a461be414f6bab3fb2fed53176485e6b01d67234a72be3580a8b3fb8e",
+      "size": 2561481,
+      "entries": 38081,
       "license": "CC-BY-SA-4.0"
     },
     {
       "id": "10004",
       "type": "adult",
       "name": "oisd nsfw_small",
-      "url": "https://cdn.jsdelivr.net/gh/Lumuro/xprivate-filters@v202612211021/lists/10004.txt",
-      "sha256": "65398d9215469c71e204870f97922543300c5853cfddbe914d274296dc522f4d",
-      "size": 299483,
-      "entries": 17213,
+      "url": "https://cdn.jsdelivr.net/gh/Lumuro/xprivate-filters@v202612281107/lists/10004.txt",
+      "sha256": "20e9bcea388be9f1e6fa9ad33e27ac650a70104dafb7aebcdbcacaf5f8d485ed",
+      "size": 311716,
+      "entries": 17916,
       "license": "GPL-3.0"
     }
   ]
